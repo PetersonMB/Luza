@@ -1,0 +1,29 @@
+name: Backend CI
+on:
+  push:
+    paths:
+      - 'backend/**'
+  pull_request:
+    paths:
+      - 'backend/**'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Restore dependencies
+        run: dotnet restore backend/Api/Api.csproj
+      - name: Build
+        run: dotnet build backend/Api/Api.csproj --configuration Release --no-restore
+      - name: Test
+        run: dotnet test backend/Api/Api.csproj --no-restore --verbosity normal
+      - name: Publish Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./backend/Api
+          push: false
+          tags: backend-api:latest
