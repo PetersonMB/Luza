@@ -17,7 +17,15 @@ builder.Services.AddControllers().AddOData(opt => opt.Select().Filter().OrderBy(
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+
 var app = builder.Build();
+
+// Seed inicial
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    Infrastructure.Persistence.SeedData.Initialize(db);
+}
 
 if (app.Environment.IsDevelopment())
 {

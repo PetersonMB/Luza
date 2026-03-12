@@ -1,0 +1,20 @@
+.prescricao-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.prescricao-table th, .prescricao-table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+}
+.prescricao-table tbody tr:nth-child(even) {
+  background: #f5f5f5;
+}
+.prescricao-table tbody tr:hover {
+  background: #e0f7fa;
+}
+.selected {
+  background: #cce5ff !important;
+}
+button {
+  margin-right: 4px;
+}

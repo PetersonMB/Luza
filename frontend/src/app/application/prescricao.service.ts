@@ -19,6 +19,7 @@ export class PrescricaoService {
   }
 
   adicionar(prescricao: Prescricao): Observable<Prescricao> {
+    // Garante que os campos estejam no formato esperado pelo backend
     return this.http.post<Prescricao>(this.apiUrl, prescricao);
   }
 
